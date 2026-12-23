@@ -32,8 +32,12 @@ jobs:
       - run: npm run build
         env:
           BASE_PATH: ${{ steps.pages.outputs.base_path }}/
-      # Pages serves 404.html for unknown paths, which lets direct links to inner pages work.
-      - run: cp dist/index.html dist/404.html
+      # Pages needs a file per route to answer direct links with 200; keep this list in step
+      # with src/App.jsx. 404.html shows the site's own "Page not found" for anything else.
+      - run: |
+          for page in about products quality certifications markets contact 404; do
+            cp dist/index.html "dist/$page.html"
+          done
       - uses: actions/upload-pages-artifact@v5
         with:
           path: dist
