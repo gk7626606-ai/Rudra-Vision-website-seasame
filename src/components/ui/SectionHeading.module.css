@@ -1,0 +1,61 @@
+.heading {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.center {
+  align-items: center;
+  text-align: center;
+}
+
+.left {
+  align-items: flex-start;
+}
+
+.eyebrow {
+  color: var(--gold);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 18px;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+}
+
+.lg {
+  font-size: var(--fs-h2-lg);
+  line-height: 1.1;
+}
+
+.md {
+  font-size: var(--fs-h2);
+  line-height: 1.5;
+}
+
+.mdTight {
+  font-size: var(--fs-h2);
+  line-height: 1.15;
+}
+
+.lead {
+  font-size: var(--fs-lead);
+  line-height: 1.5;
+}
+
+.dark h2 {
+  color: var(--navy);
+}
+
+.light h2 {
+  color: var(--cream);
+}
+
+.light .lead {
+  color: var(--cream-65);
+}
+
+@media (max-width: 768px) {
+  .md {
+    line-height: 1.2;
+  }
+}

@@ -1,0 +1,81 @@
+.hero {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  min-height: 560px;
+  padding: calc(var(--header-h) + 80px) 0 80px;
+  background: var(--navy);
+  isolation: isolate;
+}
+
+.image {
+  position: absolute;
+  z-index: -2;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.hero::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: linear-gradient(#081b33b8 0%, #081b3399 40%, #081b33e0 100%);
+  content: '';
+}
+
+.container {
+  width: 100%;
+  max-width: var(--container);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 24px;
+  max-width: 720px;
+}
+
+.title {
+  color: var(--cream);
+  font-size: var(--fs-h1);
+  line-height: 1.1;
+  text-wrap: wrap;
+}
+
+.title span {
+  display: block;
+}
+
+.text {
+  max-width: 560px;
+  color: var(--cream-75);
+  font-size: var(--fs-lead);
+  line-height: 1.75;
+}
+
+@media (max-width: 768px) {
+  .hero {
+    min-height: 460px;
+    padding-block: calc(var(--header-h) + 56px) 56px;
+  }
+
+  .content {
+    gap: 20px;
+  }
+}
+
+/* Let the title wrap naturally on phones instead of forcing the desktop line breaks. */
+@media (max-width: 560px) {
+  .title {
+    text-wrap: balance;
+  }
+
+  .title span {
+    display: inline;
+  }
+}

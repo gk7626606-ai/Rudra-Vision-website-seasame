@@ -1,0 +1,64 @@
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-width: 400px;
+  padding-top: 16px;
+}
+
+.label {
+  color: var(--cream);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 19.5px;
+}
+
+.row {
+  display: flex;
+  gap: 8px;
+}
+
+.input {
+  flex: 1;
+  min-width: 0;
+  height: 39px;
+  padding: 8px 16px;
+  border: 1px solid #f9f8f41f;
+  border-radius: var(--r-sm);
+  background: #f9f8f412;
+  color: var(--cream);
+  font-size: 14px;
+}
+
+.input::placeholder {
+  color: var(--cream-50);
+  opacity: 1;
+}
+
+.submit {
+  padding: 8px 16px;
+  border-radius: var(--r-sm);
+  background: var(--gold);
+  color: var(--navy);
+  font-size: 13px;
+  font-weight: 600;
+  transition: background-color 0.2s;
+}
+
+@media (hover: hover) {
+  .submit:hover {
+    background: #dab861;
+  }
+}
+
+/* iOS zooms into fields smaller than 16px. */
+@media (max-width: 768px) {
+  .row {
+    min-height: 44px;
+  }
+
+  .input {
+    height: auto;
+    font-size: 16px;
+  }
+}

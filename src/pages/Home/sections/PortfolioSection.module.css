@@ -1,0 +1,149 @@
+.wrap {
+  display: flex;
+  flex-direction: column;
+  gap: var(--stack);
+}
+
+.header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.card {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--grey);
+  border-radius: var(--r-lg);
+  background: var(--cream);
+  transition:
+    box-shadow 0.35s,
+    transform 0.35s var(--ease);
+}
+
+.media {
+  position: relative;
+  height: 220px;
+  overflow: hidden;
+}
+
+.media::after {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(#081b3300 40%, #081b334d);
+  content: '';
+}
+
+.media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s var(--ease);
+}
+
+.status {
+  position: absolute;
+  z-index: 1;
+  top: 16px;
+  left: 16px;
+}
+
+.body {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 24px;
+}
+
+.name {
+  color: var(--navy);
+  font-size: 20px;
+  line-height: 30px;
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+  width: 100%;
+}
+
+.origin {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  line-height: 21px;
+}
+
+.purity {
+  min-width: 116px;
+  padding: 8px 12px;
+  border-radius: var(--r-sm);
+  background: var(--gold-10);
+  color: var(--gold);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 19.5px;
+}
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding-top: 8px;
+  color: var(--navy);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 21px;
+}
+
+/* The whole card is the click target. */
+.link::after {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  content: '';
+}
+
+.link img {
+  transition: transform 0.25s var(--ease);
+}
+
+@media (hover: hover) {
+  .card:hover {
+    box-shadow: var(--shadow-lift);
+    transform: translateY(-4px);
+  }
+
+  .card:hover .media img {
+    transform: scale(1.05);
+  }
+
+  .card:hover .link img {
+    transform: translateX(4px);
+  }
+}
+
+@media (max-width: 1100px) {
+  .grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}

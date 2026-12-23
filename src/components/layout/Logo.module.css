@@ -1,0 +1,57 @@
+.logo {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 12px;
+}
+
+.tile {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--r-sm);
+}
+
+.words {
+  display: flex;
+  flex-direction: column;
+  white-space: nowrap;
+}
+
+.name {
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 16px;
+  letter-spacing: 0.4px;
+}
+
+.sub {
+  color: var(--gold);
+  font-size: 10px;
+  font-weight: 500;
+  line-height: 10px;
+  letter-spacing: 1px;
+}
+
+.dark .tile {
+  background: var(--navy);
+}
+
+.dark .name {
+  color: var(--navy);
+}
+
+.dark .sub {
+  text-align: center;
+}
+
+.light .tile {
+  border: 1px solid #c9a34840;
+  background: var(--gold-12);
+}
+
+.light .name {
+  color: var(--cream);
+}

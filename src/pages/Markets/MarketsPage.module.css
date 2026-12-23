@@ -1,0 +1,188 @@
+.wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 48px;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+
+.stats li {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 24px;
+  border-radius: var(--r-lg);
+  background: var(--grey);
+}
+
+.value {
+  color: var(--navy);
+  font-size: 40px;
+  font-weight: 700;
+  line-height: 60px;
+}
+
+.label {
+  font-size: 15px;
+  line-height: 22.5px;
+}
+
+.frame {
+  overflow: hidden;
+  border: 1px solid var(--grey);
+  border-radius: var(--r-lg);
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.caption {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.table th,
+.table td {
+  padding: 20px;
+}
+
+.table thead {
+  background: var(--navy);
+}
+
+.table thead th {
+  width: 20%;
+  color: var(--gold);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 19.5px;
+  letter-spacing: 0.78px;
+  text-transform: uppercase;
+}
+
+.table thead th:nth-child(3) {
+  width: 44%;
+}
+
+.table tbody tr {
+  border-bottom: 1px solid var(--grey);
+  transition: background-color 0.2s;
+}
+
+.table tbody tr:last-child {
+  border-bottom: 0;
+}
+
+.table tbody tr:nth-child(even) {
+  background: #ececec66;
+}
+
+.table tbody th {
+  color: var(--navy);
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 22.5px;
+}
+
+.table tbody td {
+  font-size: 14px;
+  line-height: 21px;
+}
+
+.action a {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--gold);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 19.5px;
+}
+
+.action img {
+  transition: transform 0.25s var(--ease);
+}
+
+@media (hover: hover) {
+  .table tbody tr:hover {
+    background: var(--gold-10);
+  }
+
+  .action a:hover img {
+    transform: translateX(4px);
+  }
+}
+
+@media (max-width: 900px) {
+  .stats {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* The table becomes a list of cards on phones. */
+@media (max-width: 700px) {
+  .wrap {
+    gap: 32px;
+  }
+
+  .stats {
+    gap: 12px;
+  }
+
+  .stats li {
+    gap: 8px;
+    padding: 18px;
+  }
+
+  .value {
+    font-size: 32px;
+    line-height: 40px;
+  }
+
+  .table,
+  .table tbody {
+    display: block;
+  }
+
+  .table thead {
+    display: none;
+  }
+
+  .table tbody tr {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 6px 16px;
+    padding: 18px;
+  }
+
+  .table tbody th,
+  .table tbody td {
+    padding: 0;
+  }
+
+  .table tbody td:not(.action) {
+    grid-column: 1 / -1;
+  }
+
+  .table tbody td[data-label]::before {
+    color: var(--navy);
+    content: attr(data-label) ': ';
+    font-weight: 500;
+  }
+
+  .action {
+    grid-row: 1;
+    grid-column: 2;
+  }
+}

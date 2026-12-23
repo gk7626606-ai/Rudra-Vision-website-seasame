@@ -1,0 +1,72 @@
+/* Design tokens, taken from the "RVE work" Figma file. */
+:root {
+  /* Colour */
+  --navy: #081b33;
+  --navy-deep: #00122a;
+  --gold: #c9a348;
+  --cream: #f9f8f4;
+  --grey: #ececec;
+  --text: #505050;
+  --green: #365c3a;
+
+  --navy-06: #081b330f;
+  --gold-10: #c9a3481a;
+  --gold-12: #c9a3481f;
+  --gold-30: #c9a3484d;
+  --green-10: #365c3a1a;
+  --cream-04: #f9f8f40a;
+  --cream-06: #f9f8f40f;
+  --cream-08: #f9f8f414;
+  --cream-10: #f9f8f41a;
+  --cream-50: #f9f8f480;
+  --cream-55: #f9f8f48c;
+  --cream-60: #f9f8f499;
+  --cream-65: #f9f8f4a6;
+  --cream-75: #f9f8f4bf;
+
+  /* Type */
+  --font: 'Poppins', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --fs-h1: clamp(2.375rem, 1.3rem + 4.45vw, 4.5rem); /* 38 to 72px */
+  --fs-h2-lg: clamp(2rem, 1.25rem + 3.15vw, 3.5rem); /* 32 to 56px */
+  --fs-h2: clamp(1.875rem, 1.3rem + 2.4vw, 3rem); /* 30 to 48px */
+  --fs-lead: clamp(1rem, 0.94rem + 0.27vw, 1.125rem); /* 16 to 18px */
+
+  /* Layout */
+  --container: 1440px;
+  --gutter: 80px;
+  --section-y: 96px;
+  --stack: 64px;
+  --header-h: 88px;
+
+  /* Shape */
+  --r-sm: 8px;
+  --r-md: 12px;
+  --r-lg: 16px;
+  --r-pill: 999px;
+
+  --ease: cubic-bezier(0.22, 0.8, 0.36, 1);
+  --shadow-lift: 0 18px 40px -18px #081b3338;
+}
+
+@media (max-width: 1200px) {
+  :root {
+    --gutter: 48px;
+    --stack: 56px;
+  }
+}
+
+@media (max-width: 768px) {
+  :root {
+    --gutter: 32px;
+    --section-y: 72px;
+    --stack: 40px;
+    --header-h: 72px;
+  }
+}
+
+@media (max-width: 480px) {
+  :root {
+    --gutter: 20px;
+    --section-y: 60px;
+  }
+}

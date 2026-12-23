@@ -1,0 +1,123 @@
+.wrap {
+  display: flex;
+  flex-direction: column;
+  gap: var(--stack);
+}
+
+.steps {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 24px;
+}
+
+/* Line that joins the steps, running behind the icons. */
+.steps::before {
+  position: absolute;
+  top: 36px;
+  right: 0;
+  left: 0;
+  height: 1px;
+  background: #c9a34833;
+  content: '';
+}
+
+.step {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  text-align: center;
+}
+
+.icon {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 72px;
+  height: 72px;
+  border: 1px solid var(--gold-30);
+  border-radius: 50%;
+  background: var(--gold-12);
+}
+
+.text h3 {
+  color: var(--cream);
+  font-size: 15px;
+  line-height: 22.5px;
+}
+
+.text p {
+  margin-top: 8px;
+  color: var(--cream-55);
+  font-size: 13px;
+  line-height: 20.8px;
+}
+
+.number {
+  color: #c9a34866;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 18px;
+}
+
+@media (max-width: 1280px) {
+  .steps {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 48px 24px;
+  }
+
+  .steps::before {
+    display: none;
+  }
+}
+
+/* Vertical timeline on small screens. */
+@media (max-width: 768px) {
+  .steps {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .step {
+    display: grid;
+    grid-template-columns: 56px 1fr;
+    align-items: start;
+    gap: 4px 20px;
+    padding-bottom: 32px;
+    text-align: left;
+  }
+
+  .step:last-child {
+    padding-bottom: 0;
+  }
+
+  .step:not(:last-child)::before {
+    position: absolute;
+    top: 56px;
+    bottom: 0;
+    left: 28px;
+    width: 1px;
+    background: #c9a34833;
+    content: '';
+  }
+
+  .icon {
+    grid-row: span 2;
+    width: 56px;
+    height: 56px;
+  }
+
+  .number {
+    grid-row: 1;
+    grid-column: 2;
+    color: #c9a348b3;
+  }
+
+  .text p {
+    margin-top: 4px;
+    font-size: 14px;
+  }
+}

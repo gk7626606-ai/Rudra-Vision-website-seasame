@@ -1,0 +1,29 @@
+.region {
+  position: fixed;
+  z-index: 60;
+  right: 16px;
+  bottom: 24px;
+  left: 16px;
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.toast {
+  max-width: 480px;
+  padding: 14px 24px;
+  border: 1px solid var(--gold-30);
+  border-radius: var(--r-md);
+  background: var(--navy);
+  box-shadow: 0 20px 48px -12px #00122a99;
+  color: var(--cream);
+  font-size: 14px;
+  animation: rise 0.35s var(--ease);
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}

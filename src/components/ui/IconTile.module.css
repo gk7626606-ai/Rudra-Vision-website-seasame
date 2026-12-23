@@ -1,0 +1,8 @@
+.tile {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--r-md);
+  background: var(--navy-06);
+}

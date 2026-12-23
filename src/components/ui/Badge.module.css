@@ -1,0 +1,50 @@
+.hero {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  border: 1px solid var(--gold-30);
+  border-radius: var(--r-pill);
+  background: var(--gold-12);
+  color: var(--gold);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 18px;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+}
+
+.status {
+  flex-shrink: 0;
+  padding: 4px 12px;
+  border-radius: var(--r-pill);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 18px;
+  white-space: nowrap;
+}
+
+.green {
+  background: var(--green-10);
+  color: var(--green);
+}
+
+.grey {
+  background: #5050501a;
+  color: var(--text);
+}
+
+.greenSolid {
+  background: var(--green);
+  color: var(--cream);
+}
+
+.greySolid {
+  background: var(--text);
+  color: var(--cream);
+}
+
+.greenDark {
+  background: #365c3a40;
+  color: var(--green);
+}
