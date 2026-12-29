@@ -1,5 +1,9 @@
 name: Deploy to GitHub Pages
 
+# rudravisionexport.com serves the "live" folder: the built onion and chilli site.
+# The earlier sesame site is still in this repository (src/, public/), but is not published.
+# To bring it back, revert the commit that added the "live" folder.
+
 on:
   push:
     branches: [main]
@@ -22,24 +26,9 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v7
-      - uses: actions/setup-node@v7
-        with:
-          node-version: 24
-          cache: npm
-      - id: pages
-        uses: actions/configure-pages@v6
-      - run: npm ci
-      - run: npm run build
-        env:
-          BASE_PATH: ${{ steps.pages.outputs.base_path }}/
-      # Pages needs a file per route to answer direct links with 200; keep this list in step
-      # with src/App.jsx. 404.html shows the site's own "Page not found" for anything else.
-      - run: |
-          for page in about products quality certifications markets contact 404; do
-            cp dist/index.html "dist/$page.html"
-          done
+      - uses: actions/configure-pages@v6
       - uses: actions/upload-pages-artifact@v5
         with:
-          path: dist
+          path: live
       - id: deployment
         uses: actions/deploy-pages@v5
